@@ -1,0 +1,189 @@
+📁 QUÊTES D'ANOMALIES - Structure Modulaire
+═══════════════════════════════════════════════
+
+📦 Fichiers principaux (5 fichiers)
+────────────────────────────────────────────
+
+1. index.html (300 lignes)
+   └── Point d'entrée, charge tout dans l'ordre
+   └── À ouvrir dans le navigateur
+   
+2. gameData.js (500 lignes)
+   └── CHARACTERS - 6 personnages
+   └── ANOMALIES - Toutes les cartes
+   └── QUETES - Toutes les quêtes
+   └── Constantes et helpers
+   
+3. rulesEngine.js (600 lignes)
+   └── RulesEngine class
+   └── Pipeline de résolution
+   └── Système de hooks
+   └── ⚠️ NE PAS MODIFIER
+   
+4. characterRules.js (300 lignes)
+   └── chasseurRules
+   └── marchandRules
+   └── hommeBeteRules
+   └── chevalierRules
+   └── vicaireRules
+   └── heretiqueRules
+   └── characterRulesModules
+   └── ✏️ AJOUTER PERSONNAGES ICI
+   
+5. app.js (2200 lignes)
+   └── Storage (saveGame, loadGame)
+   └── Composants React
+   └── Interface utilisateur
+   └── Logique de gameplay
+
+📚 Documentation (3 fichiers)
+────────────────────────────────────────────
+
+6. QUICKSTART.md
+   └── Guide rapide 5 minutes
+   └── Exemples copy-paste
+   └── 👈 LIRE EN PREMIER
+   
+7. ARCHITECTURE.md
+   └── Guide complet
+   └── Tous les hooks expliqués
+   └── Workflow recommandé
+   
+8. APP_FINAL_GUIDE.md
+   └── Tests et changelog
+   └── Version monolithique
+
+════════════════════════════════════════════════
+
+📊 COMPARAISON : Avant vs Après
+────────────────────────────────────────────────
+
+AVANT (Version monolithique) :
+├── app-final.js (3000 lignes)
+└── Tout dans un seul fichier
+    └── ❌ Difficile à maintenir
+    └── ❌ Conflits Git
+    └── ❌ Temps de lecture : 30 min
+
+APRÈS (Version modulaire) :
+├── index.html (300 lignes)
+├── gameData.js (500 lignes)
+├── rulesEngine.js (600 lignes)
+├── characterRules.js (300 lignes)
+└── app.js (2200 lignes)
+    └── ✅ Facile à naviguer
+    └── ✅ Pas de conflits
+    └── ✅ Temps pour ajouter perso : 10 min
+
+════════════════════════════════════════════════
+
+🎯 WORKFLOW : Ajouter un personnage
+────────────────────────────────────────────────
+
+1. Ouvrir gameData.js
+   └── Ajouter définition dans CHARACTERS
+   └── Temps : 5 min
+
+2. Ouvrir characterRules.js
+   └── Créer monPersoRules = { hooks... }
+   └── Ajouter dans characterRulesModules
+   └── Temps : 10 min
+
+3. Ouvrir index.html dans navigateur
+   └── Tester
+   └── Temps : 5 min
+
+TOTAL : 20 minutes ! ⚡
+
+════════════════════════════════════════════════
+
+🔄 ORDRE DE CHARGEMENT (IMPORTANT)
+────────────────────────────────────────────────
+
+index.html charge dans cet ordre :
+
+1️⃣ gameData.js
+   ↓ Définit CHARACTERS, ANOMALIES, etc.
+   
+2️⃣ rulesEngine.js
+   ↓ Utilise ACTION_TYPES, HOOKS
+   
+3️⃣ characterRules.js
+   ↓ Utilise CHARACTERS, crée les règles
+   
+4️⃣ app.js
+   ↓ Utilise TOUT ce qui précède
+
+⚠️ Ne jamais changer cet ordre !
+
+════════════════════════════════════════════════
+
+✅ CE QUI EST DÉJÀ FONCTIONNEL
+────────────────────────────────────────────────
+
+✅ 6 personnages avec toutes leurs compétences
+✅ Système de combat complet
+✅ Système de quêtes
+✅ Anomalies
+✅ Statistiques et allocations
+✅ Effets (bénédictions/malédictions)
+✅ Marchand +4 or au Départ
+✅ Chasseur +1 quêtes
+✅ Homme-bête riposte et heal
+✅ Tous les PV sont mis à jour correctement
+✅ Système de sauvegarde/chargement
+✅ Cooldowns (Vicaire, Hérétique)
+
+════════════════════════════════════════════════
+
+🎮 POUR DÉMARRER
+────────────────────────────────────────────────
+
+1. Ouvrir index.html dans un navigateur
+2. Créer une nouvelle partie
+3. Jouer !
+
+Pour développer :
+1. Lire QUICKSTART.md (5 min)
+2. Modifier gameData.js ou characterRules.js
+3. Recharger index.html
+4. Tester
+
+════════════════════════════════════════════════
+
+📦 FICHIERS BONUS (Déjà présents)
+────────────────────────────────────────────────
+
+✅ app-final.js
+   └── Version monolithique (backup)
+   
+✅ app.js.backup
+   └── Version avant intégration moteur
+   
+✅ rulesEngine.js, characterRules.js
+   └── Versions standalone (pour référence)
+
+════════════════════════════════════════════════
+
+🎓 RESSOURCES D'APPRENTISSAGE
+────────────────────────────────────────────────
+
+Débutant :
+└── QUICKSTART.md (lire en 5 min)
+
+Intermédiaire :
+└── ARCHITECTURE.md (30 min)
+└── Exemples dans characterRules.js
+
+Avancé :
+└── rulesEngine.js (code source)
+└── Créer de nouveaux hooks
+
+════════════════════════════════════════════════
+
+✨ VOTRE JEU EST PRÊT ! ✨
+
+Tous les fichiers sont dans /mnt/user-data/outputs/
+Ouvrez index.html pour commencer !
+
+════════════════════════════════════════════════

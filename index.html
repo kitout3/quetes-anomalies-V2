@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#7C3AED">
+    <title>Quêtes d'Anomalies</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <style>
+        /* PWA & Mobile optimizations */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            overscroll-behavior: none;
+            touch-action: pan-x pan-y;
+        }
+        
+        /* Safe area insets for iOS */
+        body {
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <!-- 
+        ORDRE DE CHARGEMENT IMPORTANT :
+        1. gameData.js - Données du jeu (CHARACTERS, ANOMALIES, etc.)
+        2. rulesEngine.js - Moteur de règles
+        3. characterRules.js - Règles par personnage
+        4. app.js - Application React principale
+    -->
+    
+    <!-- 1. Données du jeu -->
+    <script src="gameData.js"></script>
+    
+    <!-- 2. Moteur de règles -->
+    <script src="rulesEngine.js"></script>
+    
+    <!-- 3. Règles des personnages -->
+    <script src="characterRules.js"></script>
+    
+    <!-- 4. Application principale -->
+    <script src="app.js"></script>
+</body>
+</html>
